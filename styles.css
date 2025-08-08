@@ -1,0 +1,115 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: fadeIn 1.5s ease;
+}
+
+.title {
+  font-size: 2rem;
+  color: #e91e63;
+  margin-bottom: 1rem;
+  animation: pulse 2s infinite;
+}
+
+input {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 2px solid #e91e63;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s;
+  width: 80%;
+  max-width: 300px;
+}
+
+input:focus {
+  border-color: #ff4081;
+  box-shadow: 0 0 10px #ff80ab;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background-color: #e91e63;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #ff4081;
+}
+
+.message {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+  color: #d81b60;
+  animation: popIn 1s ease forwards;
+}
+
+.hidden {
+  display: none;
+}
+.container {
+  position: relative;
+  /* existing styles... */
+}
+.confetti {
+  position: fixed;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: fallConfetti 3s ease-out forwards;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+@keyframes fallConfetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+button {
+  position: absolute;
+  transition: transform 0.3s ease, top 0.3s ease, left 0.3s ease;
+  /* existing styles... */
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
